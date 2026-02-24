@@ -1,7 +1,7 @@
 import { M3Avatar, M3Box, M3Typography, M3Chip, M3Checkbox } from "m3r";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { MessageType } from "../../types/MailType";
-import { useEmailContext } from "../../EmailContext";
+import { useEmailContext } from "../../contexts/EmailContext";
 import { IoReorderThreeSharp } from "react-icons/io5";
 
 type FolderName = 'INBOX' | 'Sent' | 'Drafts' | 'Spam' | 'Trash';

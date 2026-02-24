@@ -1,5 +1,5 @@
 
-import { EmailProvider } from './EmailContext';
+import { EmailProvider } from './contexts/EmailContext';
 
 
 import { M3Provider } from 'm3r';
@@ -11,7 +11,7 @@ import { useState } from 'react';
 
 
 function App() {
-  const [themeMode, setThemeMode] = useState<'light' | 'dark'>('dark');
+  const [themeMode, setThemeMode] = useState<'light' | 'dark'>('light');
   const [currentView, setCurrentView] = useState<'email' | 'calendar'>('email');
   const [isComposeOpen, setIsComposeOpen] = useState(false);
 
@@ -30,7 +30,7 @@ function App() {
           >
             {currentView === 'email' && <EmailView />}
             {currentView === 'calendar' && <CalendarView />}
-            
+
           </MainLayout>
           <ComposeModal open={isComposeOpen} onClose={() => setIsComposeOpen(false)} />
         </EmailProvider>

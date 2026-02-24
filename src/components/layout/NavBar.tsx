@@ -8,9 +8,9 @@ const NavBar = () => {
 	const displayEmail = accountEmail || '';
 
 	return (
-		<M3Box className="top-bar">
+		<M3Box className="top-bar" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 2,  border: '3px solid #1ce60a'  }}>
 			<M3Box className="top-bar-left">
-				<M3Typography variant="titleMedium">Simple-Client</M3Typography>
+				<M3Typography variant="titleMedium">Nano-Client</M3Typography>
 			<M3Box className="account-row">
 				<M3Box className="account-meta">
 				<M3Typography variant="labelLarge" className="account-name">

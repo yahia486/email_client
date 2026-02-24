@@ -5,9 +5,9 @@ import {
     useEffect,
 } from "react";
 
-import type { MessageType } from "./types/MailType";
-import { decodeBase64, getHeader, getEmailBody } from "./utils/emailUtils";
-import * as api from "./api/api";
+import type { MessageType } from "../types/MailType";
+import { decodeBase64, getHeader, getEmailBody } from "../utils/emailUtils";
+import * as api from "../api/api";
 
 type CanonicalFolder = 'INBOX' | 'Sent' | 'Drafts' | 'Spam' | 'Trash';
 

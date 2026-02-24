@@ -1,7 +1,7 @@
 import { M3Avatar, M3Box, M3Typography, M3Chip, M3Checkbox } from "m3r";
 import { useEffect, useState } from "react";
-import type { MessageType } from "../../types/MailType";
-import { useEmailContext } from "../../EmailContext";
+import type { MessageType } from "../src/types/MailType";
+import { useEmailContext } from "../src/contexts/EmailContext";
 import { IoReorderThreeSharp } from "react-icons/io5";
 
 

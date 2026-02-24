@@ -1,8 +1,8 @@
-import { M3Box} from "m3r";
-import Sidebar from "../../components/layout/Sidebar";
-import { useEmailContext } from "../../EmailContext";
-import EmailView from "../inbox/EmailView";
-import Settings from "../settings/Settings";
+import { M3Box, M3Typography} from "m3r";
+import Sidebar from "../src/Components/layout/Sidebar";
+import { useEmailContext } from "../src/contexts/EmailContext";
+import EmailView from "../src/Components/Views/EmailView";
+
 
 
 export default function Home() {
@@ -20,7 +20,10 @@ export default function Home() {
         }
         {
           selectedPage === "settings" && (
-            <Settings />
+            <M3Box className="flex items-center justify-center h-full">
+              <M3Typography variant="headlineMedium">Settings Page - Under Construction</M3Typography>
+            </M3Box>
+            
           )
         }
       </M3Box>
