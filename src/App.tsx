@@ -3,10 +3,10 @@ import { EmailProvider } from './contexts/EmailContext';
 
 
 import { M3Provider } from 'm3r';
-import CalendarView from './Components/Views/CalendarView';
-import ComposeModal from './Components/Mail/ComposeMail';
-import MainLayout from './Components/Layout/MainLayout';
-import EmailView from './Components/Views/EmailView';
+import CalendarView from './components/Views/CalendarView';
+import ComposeModal from './components/Mail/ComposeMail';
+import MainLayout from './components/layout/MainLayout';
+import EmailView from './components/Views/EmailView';
 import { useState } from 'react';
 
 

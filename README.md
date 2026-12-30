@@ -1,74 +1,63 @@
-# React + TypeScript + Vite
+﻿# Email Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An Electron desktop email client built with React, TypeScript and Vite. The renderer uses a preload bridge to communicate with the Electron main process for mail operations.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Browse inbox, sent, draft, spam and trash folders
+- Compose messages and work with attachments
+- Connect to IMAP and SMTP accounts
+- Switch between light and dark themes
+- View the calendar interface
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+You will need Node.js and npm. Run commands from the repository root.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm ci
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The repository includes the local `m3r-lib.tgz` dependency used by npm. Keep it alongside `package.json` during installation.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Run locally
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm run dev:electron
 ```
-# email_client
+
+This command starts Vite on port 5173 and launches Electron. The mail API requires the Electron preload bridge. Running `npm run dev` alone starts only the renderer.
+
+If Electron cannot find `dist-electron/main.js`, compile the Electron TypeScript first.
+
+```sh
+npx tsc -p tsconfig.electron.json
+```
+
+## Mail configuration
+
+Copy `.env.example` to `.env` and configure the IMAP and SMTP settings for your provider. The example lists Gmail and Outlook settings. Use provider-supported app passwords or authentication mechanisms where required.
+
+Keep credentials out of Git. Avoid putting secrets in variables prefixed with `VITE_`, since Vite can expose those variables to renderer code. The current configuration also accepts unprefixed mail credential names such as `GMAIL_IMAP_USER` and `GMAIL_IMAP_PASS`.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite renderer |
+| `npm run dev:electron` | Start the desktop development session |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Type-check, build the renderer and package with electron-builder |
+| `npm run preview` | Preview the built renderer |
+
+## Project layout
+
+- `src/` contains the React interface, state and typed API wrapper.
+- `electron/` contains the main process, preload scripts, IPC handlers and mail services.
+- `scripts/` contains build utilities.
+- `TECHNICAL_REFERENCE.md` and `INBOX_MESSAGES_API_STRUCTURE.md` provide additional implementation details.
+
+## Contributing
+
+Run the linter before submitting changes. For mail-related changes, test with a dedicated test account and avoid committing messages, credentials or attachments.

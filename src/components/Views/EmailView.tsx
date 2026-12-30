@@ -1,6 +1,6 @@
 //import { useEmailContext } from '../../contexts/EmailContext';
 import { M3Box, M3Typography } from 'm3r';
-import NavBar from '../Layout/NavBar';
+import NavBar from '../layout/NavBar';
 
 
 const EmailView = () => {
