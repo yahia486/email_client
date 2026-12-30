@@ -1,5 +1,5 @@
 import { M3Avatar, M3Box, M3Button, M3Typography } from "m3r";
-import { useEmailContext } from "../../EmailContext";
+import { useEmailContext } from "../../contexts/EmailContext";
 import {
   MdMail,
   MdCalendarToday,
